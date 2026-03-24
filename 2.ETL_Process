@@ -1,0 +1,60 @@
+# etl_process_final.py
+
+"""
+ETL Process (Extract, Transform, Load)
+
+Aim:
+To implement ETL process for extracting, transforming, and loading data.
+
+Steps:
+1. Extract data
+2. Transform data (cleaning)
+3. Load data into file
+"""
+
+# -----------------------------
+# Import Libraries
+# -----------------------------
+import pandas as pd
+import warnings
+warnings.filterwarnings('ignore')   # Hide warnings
+
+# -----------------------------
+# Step 1: Extract
+# -----------------------------
+# Create raw dataset
+data = pd.DataFrame({
+    'Name': ['Amit', 'Riya', 'John', 'Riya'],
+    'Age': [25, None, 30, 28],
+    'Salary': [50000, 60000, None, 60000]
+})
+
+print("Extracted Data:\n")
+print(data)
+
+# -----------------------------
+# Step 2: Transform
+# -----------------------------
+# Handle missing values
+data['Age'] = data['Age'].fillna(data['Age'].mean())
+data['Salary'] = data['Salary'].fillna(data['Salary'].mean())
+
+# Remove duplicates
+data = data.drop_duplicates()
+
+# Convert data types
+data['Age'] = data['Age'].astype(int)
+
+# Round salary for neat output
+data['Salary'] = data['Salary'].round(2)
+
+print("\nTransformed Data:\n")
+print(data)
+
+# -----------------------------
+# Step 3: Load
+# -----------------------------
+# Save cleaned data
+data.to_csv("cleaned_data.csv", index=False)
+
+print("\nData successfully loaded into 'cleaned_data.csv'")

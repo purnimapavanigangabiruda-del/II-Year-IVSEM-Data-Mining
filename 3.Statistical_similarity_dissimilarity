@@ -1,0 +1,58 @@
+# statistical_similarity_dissimilarity.py
+
+"""
+Statistical Description & Similarity/Dissimilarity Measures
+
+Statistical Description:
+- Mean
+- Median
+- Standard Deviation
+
+Similarity Measures:
+- Cosine Similarity
+
+Dissimilarity Measures:
+- Euclidean Distance
+- Manhattan Distance
+"""
+
+import pandas as pd
+import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
+from scipy.spatial.distance import euclidean, cityblock
+
+# Step 1: Create Dataset
+data = pd.DataFrame({
+    'A': [10, 20, 30, 40],
+    'B': [12, 24, 33, 45]
+})
+
+print("Original Data:\n")
+print(data)
+
+# Step 2: Statistical Description
+print("\n--- Statistical Measures ---")
+
+print("Mean:\n", data.mean())
+print("\nMedian:\n", data.median())
+print("\nStandard Deviation:\n", data.std())
+
+# Step 3: Select Two Data Points
+point1 = data.iloc[0].values.reshape(1, -1)
+point2 = data.iloc[1].values.reshape(1, -1)
+
+print("\nPoint 1:", point1)
+print("Point 2:", point2)
+
+# Step 4: Similarity Measure (Cosine Similarity)
+cos_sim = cosine_similarity(point1, point2)
+print("\n--- Similarity ---")
+print("Cosine Similarity:", cos_sim[0][0])
+
+# Step 5: Dissimilarity Measures
+euclid_dist = euclidean(point1.flatten(), point2.flatten())
+manhattan_dist = cityblock(point1.flatten(), point2.flatten())
+
+print("\n--- Dissimilarity ---")
+print("Euclidean Distance:", euclid_dist)
+print("Manhattan Distance:", manhattan_dist)

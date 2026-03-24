@@ -1,0 +1,53 @@
+# j48_student_performance.py
+
+"""
+J48 Algorithm (C4.5 Decision Tree)
+
+- Extension of ID3
+- Handles categorical & numerical data
+- Uses Gain Ratio (improved over Information Gain)
+
+Steps:
+1. Create Dataset
+2. Encode Categorical Data
+3. Train Decision Tree (J48 equivalent)
+4. Generate Classification Rules
+"""
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+# Step 1: Create Dataset (Student Performance)
+data = pd.DataFrame({
+    'StudyHours': ['Low', 'Low', 'High', 'Medium', 'High', 'Medium'],
+    'Attendance': ['Poor', 'Good', 'Good', 'Poor', 'Good', 'Good'],
+    'Assignments': ['No', 'Yes', 'Yes', 'No', 'Yes', 'Yes'],
+    'Result': ['Fail', 'Pass', 'Pass', 'Fail', 'Pass', 'Pass']
+})
+
+print("Original Data:\n")
+print(data)
+
+# Step 2: Encode Categorical Data
+le = LabelEncoder()
+
+for column in data.columns:
+    data[column] = le.fit_transform(data[column])
+
+print("\nEncoded Data:\n")
+print(data)
+
+# Step 3: Split Features & Target
+X = data.drop('Result', axis=1)
+y = data['Result']
+
+# Step 4: Train Model (J48 equivalent using Decision Tree)
+model = DecisionTreeClassifier(criterion='entropy')
+model.fit(X, y)
+
+# Step 5: Generate Classification Rules
+rules = export_text(model, feature_names=list(X.columns))
+
+print("\n--- Classification Rules (J48 Style) ---\n")
+print(rules)

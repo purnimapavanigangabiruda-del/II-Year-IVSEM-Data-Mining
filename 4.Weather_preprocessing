@@ -1,0 +1,52 @@
+# weather_preprocessing.py
+
+"""
+Data Preprocessing on Weather Dataset
+
+Steps:
+1. Create Dataset
+2. Handle Missing Values
+3. Convert Categorical Data to Numerical
+4. Feature Scaling
+"""
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder, StandardScaler
+
+# Step 1: Create Weather Dataset
+data = pd.DataFrame({
+    'Outlook': ['Sunny', 'Sunny', 'Overcast', 'Rain', 'Rain', None],
+    'Temperature': [30, 32, 28, 24, 22, 25],
+    'Humidity': [85, 90, 78, 96, 80, None],
+    'Wind': ['Weak', 'Strong', 'Weak', 'Weak', 'Strong', 'Weak'],
+    'PlayTennis': ['No', 'No', 'Yes', 'Yes', 'Yes', 'No']
+})
+
+print("Original Data:\n")
+print(data)
+
+# Step 2: Handle Missing Values
+data['Outlook'].fillna('Sunny', inplace=True)
+data['Humidity'].fillna(data['Humidity'].mean(), inplace=True)
+
+print("\nAfter Handling Missing Values:\n")
+print(data)
+
+# Step 3: Convert Categorical Data to Numerical
+le = LabelEncoder()
+
+for column in ['Outlook', 'Wind', 'PlayTennis']:
+    data[column] = le.fit_transform(data[column])
+
+print("\nAfter Encoding:\n")
+print(data)
+
+# Step 4: Feature Scaling
+scaler = StandardScaler()
+scaled_features = scaler.fit_transform(data.drop('PlayTennis', axis=1))
+
+scaled_data = pd.DataFrame(scaled_features, columns=['Outlook', 'Temperature', 'Humidity', 'Wind'])
+scaled_data['PlayTennis'] = data['PlayTennis']
+
+print("\nAfter Scaling:\n")
+print(scaled_data)

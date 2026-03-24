@@ -1,0 +1,53 @@
+# kmeans_clustering.py
+
+"""
+K-Means Clustering
+
+- Unsupervised Learning Algorithm
+- Groups data into K clusters
+
+Steps:
+1. Create Dataset
+2. Apply K-Means
+3. Assign Clusters
+4. Visualize Clusters
+"""
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+# Step 1: Create Dataset
+data = pd.DataFrame({
+    'X': [1, 2, 3, 10, 11, 12, 25, 26, 27],
+    'Y': [1, 2, 3, 10, 11, 12, 25, 26, 27]
+})
+
+print("Original Data:\n")
+print(data)
+
+# Step 2: Plot Original Data
+plt.scatter(data['X'], data['Y'])
+plt.title("Original Data Points")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.show()
+
+# Step 3: Apply K-Means
+kmeans = KMeans(n_clusters=3)
+data['Cluster'] = kmeans.fit_predict(data)
+
+# Step 4: Print Clustered Data
+print("\nClustered Data:\n")
+print(data)
+
+# Step 5: Plot Clusters
+plt.scatter(data['X'], data['Y'], c=data['Cluster'])
+plt.title("K-Means Clustering")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.show()
+
+# Step 6: Print Cluster Centers
+print("\nCluster Centers:\n")
+print(kmeans.cluster_centers_)

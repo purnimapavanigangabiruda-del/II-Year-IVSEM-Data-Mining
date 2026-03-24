@@ -1,0 +1,55 @@
+# fpgrowth_contact_lenses_final.py
+
+import pandas as pd
+import warnings
+warnings.filterwarnings('ignore')
+
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import fpgrowth, association_rules
+
+# -----------------------------
+# Step 1: Create Dataset (No file needed)
+# -----------------------------
+df = pd.DataFrame({
+    'age': ['young', 'young', 'young', 'young', 'pre-presbyopic'],
+    'spectacle': ['myope', 'myope', 'hypermetrope', 'hypermetrope', 'myope'],
+    'astigmatism': ['no', 'yes', 'no', 'yes', 'no'],
+    'tear_rate': ['reduced', 'normal', 'reduced', 'normal', 'reduced'],
+    'lenses': ['none', 'soft', 'none', 'hard', 'none']
+})
+
+print("Dataset:\n")
+print(df)
+
+# -----------------------------
+# Step 2: Convert to Transactions
+# -----------------------------
+transactions = [
+    [f"{col}={row[col]}" for col in df.columns]
+    for _, row in df.iterrows()
+]
+
+print("\nSample Transactions:\n", transactions[:3])
+
+# -----------------------------
+# Step 3: One-Hot Encoding
+# -----------------------------
+te = TransactionEncoder()
+df_encoded = pd.DataFrame(te.fit(transactions).transform(transactions),
+                          columns=te.columns_)
+
+# -----------------------------
+# Step 4: FP-Growth
+# -----------------------------
+frequent_items = fpgrowth(df_encoded, min_support=0.4, use_colnames=True)
+
+print("\nFrequent Itemsets:\n")
+print(frequent_items)
+
+# -----------------------------
+# Step 5: Association Rules
+# -----------------------------
+rules = association_rules(frequent_items, metric="confidence", min_threshold=0.6)
+
+print("\nAssociation Rules:\n")
+print(rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']])

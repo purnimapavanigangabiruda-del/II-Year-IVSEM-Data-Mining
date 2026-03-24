@@ -1,0 +1,55 @@
+# apriori_credit_card.py
+
+"""
+Apriori Algorithm (Association Rule Mining)
+
+- Finds frequent itemsets
+- Generates association rules
+
+Terms:
+- Support: Frequency of itemset
+- Confidence: Likelihood of rule
+- Lift: Strength of rule
+
+Steps:
+1. Create Dataset (Transactions)
+2. Convert to One-Hot Encoding
+3. Apply Apriori Algorithm
+4. Generate Association Rules
+"""
+
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+# Step 1: Create Credit Card Transaction Dataset
+transactions = [
+    ['Milk', 'Bread', 'Butter'],
+    ['Bread', 'Butter'],
+    ['Milk', 'Bread'],
+    ['Milk', 'Butter'],
+    ['Bread', 'Butter', 'Jam'],
+    ['Milk', 'Bread', 'Butter', 'Jam']
+]
+
+print("Transactions:\n", transactions)
+
+# Step 2: Convert to One-Hot Encoding
+te = TransactionEncoder()
+te_data = te.fit(transactions).transform(transactions)
+
+df = pd.DataFrame(te_data, columns=te.columns_)
+print("\nOne-Hot Encoded Data:\n")
+print(df)
+
+# Step 3: Apply Apriori Algorithm
+frequent_items = apriori(df, min_support=0.3, use_colnames=True)
+
+print("\nFrequent Itemsets:\n")
+print(frequent_items)
+
+# Step 4: Generate Association Rules
+rules = association_rules(frequent_items, metric="confidence", min_threshold=0.6)
+
+print("\nAssociation Rules:\n")
+print(rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']])
